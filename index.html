@@ -234,6 +234,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 @media (max-height:920px) and (min-width:761px){.sim .domino .ln{height:20px}.sim .domino i{height:10px}.sim .sim-num{margin-top:11px}.sim .sim-tempo{margin-top:8px}.sim .sim-ev{margin-top:8px;font-size:13.5px}.sim .domino{margin-top:8px}.sim .sim-prod div{padding:6px 9px}}
 @media (min-width:761px){.sim:not(.com){bottom:auto}.sim .sim-ev{min-height:2.8em}}
 @media (max-height:820px) and (min-width:761px) and (min-height:501px){.sim{padding-top:13px}.sim.com header p{display:none}.sim.com .sim-op{margin-top:9px}.sim .sim-num{margin-top:8px;gap:10px}.sim .sim-tempo{margin-top:5px}.sim .domino .ln{height:17px;font-size:12px}.sim .domino i{height:9px}.sim-pe{padding:12px var(--px) 11px}.sim .normal{height:40px}}
+@media (max-height:700px) and (min-width:761px) and (min-height:501px){.sim-pe{position:static;background:none}.sim.com header{position:absolute;right:12px;top:11px;z-index:3;margin:0}.sim.com header>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sim.com .sim-op{margin-top:0;padding-right:66px}.sim.com .x{background:#2a3439;box-shadow:-10px 0 14px 8px #12181b}.sim .domino .ln{height:16px}}
 @media (min-width:761px){#openTab{position:sticky;bottom:0;background:#263036}.lado-corpo.rola #openTab{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 11px 0 6px #151c20,0 -10px 16px 4px rgba(14,19,22,.8)}}
 .sim .nota{font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.45}
 .sim-aberta .acoes,.sim-aberta .voltar{opacity:0;pointer-events:none}
@@ -302,12 +303,12 @@ body:not([data-tela="visao-geral"]) .topo{position:fixed}
   .em-filme .lado,.em-filme .kpis,.em-filme .acoes{transform:none}
   .em-filme,.gaveta-aberta{overflow:hidden}.em-filme .palco>.plant,.filme{position:fixed;inset:0;height:auto;z-index:11}.filme{z-index:12}
   .legenda{bottom:calc(40px + env(safe-area-inset-bottom))}.legenda p{min-height:4.3em}
-  .sim-aberta .palco>.plant{position:fixed;inset:0 0 auto;height:36svh;min-height:0;z-index:20}
+  .sim-aberta .palco>.plant{position:fixed;inset:0 0 auto;height:30svh;min-height:0;z-index:20}
   .sim-aberta{overflow:hidden}
-  .sim{position:fixed;z-index:21;left:0;right:0;top:36svh;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;border-radius:20px 20px 0 0;background:#12181b;-webkit-backdrop-filter:none;backdrop-filter:none;--px:16px;padding:14px 16px 18px;animation:sobe .34s cubic-bezier(.32,.72,0,1)}
-  .sim header p{min-height:0;font-size:13px}.sim-op{display:flex;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}.sim-op::-webkit-scrollbar{display:none}
+  .sim{position:fixed;z-index:21;left:0;right:0;top:30svh;bottom:calc(64px + env(safe-area-inset-bottom));width:auto;border-radius:20px 20px 0 0;background:#12181b;-webkit-backdrop-filter:none;backdrop-filter:none;--px:16px;padding:14px 16px 18px;animation:sobe .34s cubic-bezier(.32,.72,0,1)}
+  .sim header p{min-height:0;font-size:13px}.sim.com header{position:absolute;right:12px;top:11px;z-index:3;margin:0}.sim.com header>div{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sim.com .sim-op{margin-top:0;padding-right:66px}.sim.com .x{background:#2a3439;box-shadow:-10px 0 14px 8px #12181b}.sim-pe{position:static;background:none;padding-top:10px}.sim .domino .ln{height:17px;font-size:12px}.sim .domino i{height:10px}.sim .domino{margin-top:8px}.sim .sim-num{margin-top:10px}.sim .sim-tempo{margin-top:6px}.sim-op{display:flex;overflow-x:auto;margin:10px -16px 0;padding:0 16px;scrollbar-width:none}.sim-op::-webkit-scrollbar{display:none}
   .sim:not(.com) .sim-op{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0;padding:0}.sim:not(.com) .sim-op button{padding:13px 13px 12px}.sim:not(.com) .sim-op b{font-size:14px}.sim:not(.com) .sim-op small{font-size:12px}
-  .agora b{font-size:27px}.sim-ev{min-height:3.2em;margin-top:10px}
+  .agora b{font-size:27px}.sim-ev{min-height:2.8em;margin-top:7px;font-size:13.5px}
   .faixa{height:250px}.faixa .plant{left:0}.faixa::after{background:linear-gradient(180deg,rgba(13,18,20,.6),rgba(13,18,20,.12) 34%,rgba(13,18,20,.92) 92%)}
   .faixa-txt{right:16px;left:16px;bottom:16px;max-width:none}.faixa h1{font-size:40px;margin-bottom:3px}.faixa .lead{font-size:14.5px;margin:0}.faixa .bt{display:none}
   .sim-faixa{right:auto;left:16px;bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 52px)}
@@ -1176,7 +1177,7 @@ VIEWS.caldeira={
     lineChart($('ca_line'),V.pressao.h,{color:'#c4532e',lo:64,hi:68,meta:67,dec:1});
     const moag=lim0(V.moagem.v),vap=sim.on?V.moagem.base*.475*Math.min(1,op('caldeira')):moag*.475,E=energia(),ger=E.ger,exp=lim0(E.saldo),compra=lim0(-E.saldo),A=acumulado();
     setH('ca_vh',`${fmt(vap,0)} t/h${moag>50&&!sim.on?` · ${fmt(vap/moag*1000,0)} kg/t cana`:''}`);
-    const cons=[['Turbogeradores',.86,C.energia],['Moenda e preparo',.14,C.cana]],esc=[['Evaporação',.74,C.caldo],['Destilaria',.16,C.etanol],['Outros e perdas',.10,'#b9bdb7']];
+    const cons=[[op('cogeracao')===0&&vap>0?'Válvula redutora':'Turbogeradores',.86,C.energia],['Moenda e preparo',.14,C.cana]],esc=[['Evaporação',.74,C.caldo],['Destilaria',.16,C.etanol],['Outros e perdas',.10,'#b9bdb7']];
     setH('ca_vap',`<p class="passo">1. Vapor direto, ${fmt(V.pressao.v,0)} bar</p>`+legend(cons.map(c=>({n:c[0],pct:c[1]*100,val:c[1]*vap,c:c[2]})),'t/h',0)+`<p class="passo">2. O mesmo vapor, já usado (escape, 2,5 bar)</p>`+legend(esc.map(c=>({n:c[0],pct:c[1]*100,val:c[1]*vap,c:c[2]})),'t/h',0));
     const bagP=moag*V.fibra.v/46,bagC=vap/2.15,sobra=bagP-bagC,agua=118+jitter(2,1.5);
     DES.CA.vap=vap;DES.CA.bag=bagC;
@@ -3677,14 +3678,15 @@ void main(){vec3 c=texture2D(tD,vU).rgb;vec3 b=texture2D(b1,vU).rgb*.45+texture2
   function montaPontos(){pts.forEach(p=>{p.el.remove();p.li.remove();p.ci.remove()});pts=[];ptsArea=filmT<0?areaRX:null;if(!ptsArea)return;let d={};try{d=(o.pontos&&o.pontos(ptsArea))||{}}catch(e){}
     for(const k in PT[ptsArea]){if(!d[k])continue;const el=document.createElement('div');el.className='pl-pt pl-off';el.style.setProperty('--c',((o.areas||{})[ptsArea]||{}).cor||'#fff');el.innerHTML='<span></span><b></b>';camada.appendChild(el);const li=document.createElementNS(fio.namespaceURI,'line'),ci=document.createElementNS(fio.namespaceURI,'circle');ci.setAttribute('r',3.2);fio.append(li,ci);pts.push({k,el,li,ci,v:new V3().fromArray(PT[ptsArea][k]),w:100,h:42})}textoPontos()}
   function atualizarEtiquetas(){camada.classList.toggle('pl-peq',larg<560);AID.forEach(k=>{let r={};try{r=(o.resumo&&o.resumo(k))||{}}catch(e){}const e=et[k];e.el.children[1].textContent=larg<560?CURTO[k]:e.nome;e.el.children[2].textContent=r.txt||'';e.el.classList.toggle('pl-warn',r.st==='warn');e.el.classList.toggle('pl-crit',r.st==='crit');e.w=e.el.offsetWidth||90});textoPontos()}
+  let ordEt=PRIO;/* a área que parou tem a preferência na hora de mostrar o nome */
   const caixas=[],lado_=[],porY=(a,b)=>a.ay-b.ay;
   function posEtiquetas(){
     const some=filmT>=0||areaRX||(voo&&vooArea);let n=0;caixas.length=0;const H=larg<560?23:27,lim_=larg<560?6:11;
-    for(const k of PRIO){const e=et[k];let on=!some&&n<lim_;if(on){v1.copy(PV[k]).project(cam);if(v1.z>1||abs(v1.x)>1.02||v1.y>1.05||v1.y<-1)on=false;else{const ax=(v1.x*.5+.5)*larg,ay=(-v1.y*.5+.5)*alt;const topo=!noPalco?4:larg<560?58:larg>760&&larg<1101&&alt>500?262:painel?178:4,dir=vao?larg-max(6,vao.dir):painel?larg-338:larg-6,esq=vao&&vao.esq?vao.esq+8:6;if(ax>dir+30||ax<esq-30||ay<topo||painel&&ay>alt-90){if(e.on){e.on=false;e.el.classList.add('pl-off')}continue}let x=lim(ax-e.w/2,esq,max(esq,dir-e.w)),y=max(topo,ay-H-14),ok=false;for(let t=0;t<9&&!ok;t++){ok=true;for(const c of caixas)if(x<c[0]+c[2]+5&&x+e.w+5>c[0]&&y<c[1]+H+4&&y+H+4>c[1]){ok=false;y=c[1]-H-5;break}if(y<topo)break}if(!ok||y<topo||ay-y>150)on=false;else{caixas.push([x,y,e.w]);e.el.style.transform=`translate(${round(x)}px,${round(y)}px)`;e.el.style.setProperty('--h',max(6,round(ay-y-H))+'px');e.el.style.setProperty('--p',round(lim(ax-x,8,e.w-8))+'px');n++}}}
+    for(const k of ordEt){const e=et[k];let on=!some&&n<lim_;if(on){v1.copy(PV[k]).project(cam);if(v1.z>1||abs(v1.x)>1.02||v1.y>1.05||v1.y<-1)on=false;else{const ax=(v1.x*.5+.5)*larg,ay=(-v1.y*.5+.5)*alt;const topo=!noPalco?4:larg<560?58:larg>760&&larg<1101&&alt>500?262:painel?178:4,dir=vao?larg-max(6,vao.dir):painel?larg-338:larg-6,esq=vao&&vao.esq?vao.esq+8:6;if(ax>dir+30||ax<esq-30||ay<(larg<560?topo-40:topo)||painel&&ay>alt-90){if(e.on){e.on=false;e.el.classList.add('pl-off')}continue}let x=lim(ax-e.w/2,esq,max(esq,dir-e.w)),y=max(topo,ay-H-14),ok=false;for(let t=0;t<9&&!ok;t++){ok=true;for(const c of caixas)if(x<c[0]+c[2]+5&&x+e.w+5>c[0]&&y<c[1]+H+4&&y+H+4>c[1]){ok=false;y=c[1]-H-5;break}if(y<topo)break}if(!ok||y<topo||ay-y>150)on=false;else{caixas.push([x,y,e.w]);e.el.style.transform=`translate(${round(x)}px,${round(y)}px)`;e.el.style.setProperty('--h',max(6,round(ay-y-H))+'px');e.el.style.setProperty('--p',round(lim(ax-x,8,e.w-8))+'px');n++}}}
       if(on!==e.on){e.on=on;e.el.classList.toggle('pl-off',!on)}}
     if((filmT<0?areaRX:null)!==ptsArea)montaPontos();
     if(pts.length){const vis=!voo||voo.t/voo.ms>.72,baixo=alt<400;let cen=0;for(const p of pts){v1.copy(p.v).project(cam);p.ax=(v1.x*.5+.5)*larg;p.ay=(-v1.y*.5+.5)*alt;p.ok=v1.z<1&&vis;cen+=p.ax/pts.length}
-      for(let s=-1;s<2;s+=2){const L=lado_;L.length=0;for(const p of pts)if((p.ax<cen?-1:1)===s)L.push(p);L.sort(porY);let y0=!noPalco?(baixo||larg<560?8:54):(larg<560?62:larg>760&&larg<1101&&alt>500?262:painel?186:62)+(s<0?48:0);/* abaixo dos indicadores e do botão de voltar */for(const p of L){const af=larg<560?18:64;p.x=lim(s<0?p.ax-af-p.w:p.ax+af,vao&&vao.esq?vao.esq+8:8,larg-p.w-8-(vao?vao.dir:noPalco&&painel?338:0));p.y=max(y0,p.ay-p.h-(baixo?8:26));y0=p.y+p.h+9}const so=y0-9-(alt-10);if(so>0)for(const p of L)p.y=max(6,p.y-so)}
+      for(let s=-1;s<2;s+=2){const L=lado_;L.length=0;for(const p of pts)if((p.ax<cen?-1:1)===s)L.push(p);L.sort(porY);let y0=!noPalco?(baixo||larg<560?8:54):(larg<560?62:larg>760&&larg<1101&&alt>500?262:painel?186:62)+(s<0?48:0);/* abaixo dos indicadores e do botão de voltar */for(const p of L){const af=larg<560?18:64;p.x=lim(s<0?p.ax-af-p.w:p.ax+af,vao&&vao.esq?vao.esq+8:8,larg-p.w-8-(vao?vao.dir:noPalco&&painel?338:0));p.y=max(y0,p.ay-p.h-(baixo?8:26));y0=p.y+p.h+9}let m=noPalco&&larg>760?alt-158:alt-10;for(let i=L.length-1;i>=0;i--){const p=L[i];p.y=max(6,min(p.y,m-p.h));m=p.y-9}}
       for(const p of pts){p.el.classList.toggle('pl-off',!p.ok);p.el.style.transform=`translate(${round(p.x)}px,${round(p.y)}px)`;const bx=lim(p.ax,p.x,p.x+p.w),by=p.ay>p.y+p.h?p.y+p.h:p.ay<p.y?p.y:p.y+p.h/2,op=p.ok?1:0;p.li.setAttribute('x1',bx);p.li.setAttribute('y1',by);p.li.setAttribute('x2',p.ax);p.li.setAttribute('y2',p.ay);p.ci.setAttribute('cx',p.ax);p.ci.setAttribute('cy',p.ay);p.li.style.opacity=p.ci.style.opacity=op}}
   }
 
@@ -3744,7 +3746,7 @@ void main(){vec3 c=texture2D(tD,vU).rgb;vec3 b=texture2D(b1,vU).rgb*.45+texture2
 
   const planta={
     ativar(v){v=!!v;if(v===ativo)return;ativo=v;if(v){tAnt=performance.now();somaT=somaN=calma=0;tamSujo=true;quadroId=requestAnimationFrame(laco)}else cancelAnimationFrame(quadroId)},
-    destacar(a){destFixo=a&&AI[a]!=null?a:null;destaca(destFixo)},
+    destacar(a){destFixo=a&&AI[a]!=null?a:null;ordEt=destFixo?[destFixo].concat(PRIO.filter(k=>k!==destFixo)):PRIO;destaca(destFixo)},
     atualizarEtiquetas,
     voar(a,op){op=op||{};if(!VISTA[a])return Promise.resolve();if(filmT>=0)fimFilme(true);mexeu=false;vooArea=a;ctl.autoRotate=false;ctl.minDistance=8;raiox(a,op.raiox!==false);return levar(VISTA[a][0],VISTA[a][1],false,op.ms==null?1600:op.ms)},
     voltar(op){op=op||{};if(filmT>=0)fimFilme(true);mexeu=false;vooArea=null;ctl.minDistance=14;raiox(null);return levar(GERALV.p,GERALV.a,true,op.ms==null?1400:op.ms).then(()=>{if(!mexeu&&!o.reduzir&&!vooArea)ctl.autoRotate=true})},
