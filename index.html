@@ -234,7 +234,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 @media (max-height:920px) and (min-width:761px){.sim .domino .ln{height:20px}.sim .domino i{height:10px}.sim .sim-num{margin-top:11px}.sim .sim-tempo{margin-top:8px}.sim .sim-ev{margin-top:8px;font-size:13.5px}.sim .domino{margin-top:8px}.sim .sim-prod div{padding:6px 9px}}
 @media (min-width:761px){.sim:not(.com){bottom:auto}.sim .sim-ev{min-height:2.8em}}
 @media (max-height:820px) and (min-width:761px) and (min-height:501px){.sim{padding-top:13px}.sim.com header p{display:none}.sim.com .sim-op{margin-top:9px}.sim .sim-num{margin-top:8px;gap:10px}.sim .sim-tempo{margin-top:5px}.sim .domino .ln{height:17px;font-size:12px}.sim .domino i{height:9px}.sim-pe{padding:12px var(--px) 11px}.sim .normal{height:40px}}
-@media (min-width:761px){#openTab{position:sticky;bottom:0;background:#263036;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 11px 0 6px #151c20,0 -10px 16px 4px rgba(14,19,22,.8)}}
+@media (min-width:761px){#openTab{position:sticky;bottom:0;background:#263036}.lado-corpo.rola #openTab{box-shadow:0 0 0 1px rgba(255,255,255,.09),0 11px 0 6px #151c20,0 -10px 16px 4px rgba(14,19,22,.8)}}
 .sim .nota{font-size:11.5px;color:var(--muted);margin:12px 0 0;line-height:1.45}
 .sim-aberta .acoes,.sim-aberta .voltar{opacity:0;pointer-events:none}
 @media (max-width:1600px) and (min-width:761px) and (min-height:501px){.sim-aberta .lado{opacity:0;transform:translateX(28px);pointer-events:none}}
@@ -2734,6 +2734,8 @@ function renderSel(){
   vars.forEach(x=>{$('sd_'+x.id).className='dot s-'+x.st;poeTx($('sl_'+x.id),fmt(x.v,x.d));
     setH('sg_'+x.id,srcTag(x)+(x.ok[1]<1e8?`<span>faixa ${limTxt(x).replace('≤ ','até ').replace('≥ ','a partir de ')}${x.meta!=null?' · meta '+fmt(x.meta,x.d):''}</span>`:''))});
 }
+const corpoLado=lado.querySelector('.lado-corpo');
+function ladoRola(){corpoLado.classList.toggle('rola',corpoLado.scrollHeight>corpoLado.clientHeight+2)}   // o botão de baixo só ganha fundo quando a lista passa por trás dele
 function renderAlarms(){
   const vivos=alarms.filter(a=>V[a.id].st!=='ok'||(a.sim&&sim.on)),n=new Set(vivos.map(a=>a.id)).size,vistos=new Set();
   const c=$('alCount');c.textContent=n;c.className=n?(vivos.some(a=>V[a.id].st==='crit'||a.sim)?'crit':'warn'):'';
@@ -3787,7 +3789,7 @@ function render(){
   hSacas.push(p.sacas);if(hSacas.length>60)hSacas.shift();
   hEtanol.push(p.etanolDia);if(hEtanol.length>60)hEtanol.shift();
   renderAlarms();
-  if(current==='visao-geral'){renderKPIs(p);renderSel();renderShift();renderATR(p);renderTrend()}
+  if(current==='visao-geral'){renderKPIs(p);renderSel();renderShift();renderATR(p);renderTrend();ladoRola()}
   else renderSheet();
   if(plant3d)plant3d.atualizarEtiquetas();
 }
